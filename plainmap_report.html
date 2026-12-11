@@ -1,0 +1,347 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlainMap Security Audit Report</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --surface-color: #111827;
+            --surface-border: #1f2937;
+            --card-color: #172033;
+            --card-border: #23314d;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --accent-cyan: #06b6d4;
+            --accent-blue: #3b82f6;
+            --color-critical: #ef4444;
+            --color-high: #f97316;
+            --color-medium: #eab308;
+            --color-low: #10b981;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            padding: 24px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid var(--surface-border);
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        .header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        h1 { font-size: 26px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+        .header-sub { color: var(--accent-cyan); font-weight: 500; font-size: 14px; margin-top: 4px; }
+        .timestamp { color: var(--text-muted); font-size: 13px; text-align: right; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .stat-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            border-radius: 8px;
+            padding: 16px 20px;
+        }
+        .stat-val { font-size: 28px; font-weight: 700; color: #fff; }
+        .stat-label { font-size: 13px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            background-color: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .search-box:focus { outline: none; border-color: var(--accent-cyan); }
+        .host-card {
+            background-color: var(--card-color);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .host-card:hover { border-color: #3b82f6; }
+        .card-header {
+            background: rgba(17, 24, 39, 0.7);
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+        }
+        .host-index {
+            background: #334155;
+            color: #cbd5e1;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 8px;
+        }
+        .host-ip { font-size: 18px; font-weight: 700; color: #fff; display: inline-block; }
+        .host-name { color: var(--text-secondary); font-weight: 400; font-size: 14px; }
+        .host-role { font-size: 14px; color: var(--accent-cyan); margin-top: 4px; font-weight: 500; }
+        .card-body { padding: 24px; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .info-item {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px 14px;
+            border-radius: 6px;
+        }
+        .info-label { display: block; font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; font-weight: 600; }
+        .info-value { display: block; font-size: 14px; font-weight: 600; color: #f3f4f6; }
+        .info-sub { display: block; font-size: 12px; color: var(--text-secondary); margin-top: 3px; line-height: 1.4; }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge-critical { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
+        .badge-high { background: rgba(249, 115, 22, 0.2); color: #fb923c; border: 1px solid #f97316; }
+        .badge-medium { background: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid #eab308; }
+        .badge-low { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+        .pills-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+        .pill {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #cbd5e1;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+        .pill-firewall { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+        .card-alerts {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+        }
+        .card-alerts h4 { color: #f87171; font-size: 13px; text-transform: uppercase; margin-bottom: 8px; }
+        .card-alerts ul { list-style-type: none; font-size: 13px; color: #fca5a5; }
+        .card-alerts li { margin-bottom: 4px; }
+        .table-responsive { overflow-x: auto; margin-top: 10px; }
+        .ports-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .ports-table th {
+            background: #1e293b;
+            color: #cbd5e1;
+            text-align: left;
+            padding: 10px 14px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--surface-border);
+        }
+        .ports-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            vertical-align: top;
+        }
+        .service-sw { color: var(--accent-cyan); font-weight: 500; font-size: 12px; }
+        .vuln-alert { color: #f87171; font-size: 11px; margin-top: 4px; }
+        .trace-list { list-style-type: none; margin-top: 8px; font-size: 13px; }
+        .trace-list li { padding: 4px 0; color: var(--text-secondary); }
+        .offline-section {
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            border-radius: 8px;
+            padding: 18px 24px;
+            margin-top: 30px;
+        }
+        .offline-section h3 { font-size: 15px; margin-bottom: 10px; color: var(--text-muted); }
+        .offline-section ul { list-style-type: none; font-size: 13px; color: var(--text-muted); }
+        .offline-section li { margin-bottom: 4px; }
+
+        /* Empty state & utilities */
+        .no-hosts-card {
+            background-color: var(--surface-color);
+            border: 1px dashed var(--surface-border);
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .no-hosts-icon { font-size: 48px; margin-bottom: 16px; }
+        .no-hosts-card h3 { font-size: 20px; color: #fff; margin-bottom: 8px; }
+        .no-hosts-card p { color: var(--text-secondary); font-size: 14px; max-width: 600px; margin: 0 auto 20px auto; }
+        .no-hosts-tips {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--surface-border);
+            border-radius: 8px;
+            padding: 16px 20px;
+            max-width: 640px;
+            margin: 0 auto;
+            text-align: left;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .no-hosts-tips strong { color: var(--accent-cyan); display: block; margin-bottom: 8px; }
+        .no-hosts-tips ul { padding-left: 20px; }
+        .no-hosts-tips li { margin-bottom: 6px; }
+        .no-hosts-tips code { background: #1e293b; color: #38bdf8; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+
+        .text-center { text-align: center; }
+        .text-muted { color: var(--text-muted); }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 40px;
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1>PlainMap Plain-English Security Audit</h1>
+                    <div class="header-sub">Built-in Standalone Offline Engine • Zero-AI Dependency</div>
+                </div>
+                <div class="timestamp">
+                    Generated: 2026-12-11 10:43:29 UTC<br>
+                    Nmap Command: <code>"C:\\Program Files (x86)\\Nmap\\nmap.exe" -sS -sV -O --osscan-guess -sC -T4 -oX C:\\Users\\HP\\VENUS\\Projects\\Plainmap--Nmap-Plain-English-Analyzer\\plainmap_scan.xml 10.136.182.7</code>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-val">1</div>
+                    <div class="stat-label">Active Devices</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val">1</div>
+                    <div class="stat-label">Total Open Ports</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" style="color: #10b981;">0</div>
+                    <div class="stat-label">Devices Needing Attention</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="toolbar">
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search by IP, device role, port, OS, or security status..." onkeyup="filterCards()">
+        </div>
+
+        <div id="hostsContainer">
+                    <div class='host-card' data-ip='10.136.182.7' data-role='Router, Wi-Fi Extender, or Network Hardware (Network Device)' data-risk='NORMAL / SECURE'>
+            <div class='card-header'>
+                <div>
+                    <span class='host-index'>#1</span>
+                    <h3 class='host-ip'>10.136.182.7 <small class='host-name'></small></h3>
+                    <p class='host-role'>Router, Wi-Fi Extender, or Network Hardware (Network Device)</p>
+                </div>
+                <div class='header-right'>
+                    <span class='badge badge-low'>NORMAL / SECURE</span>
+                </div>
+            </div>
+            <div class='card-body'>
+                <div class='info-grid'>
+                    <div class='info-item'>
+                        <span class='info-label'>Operating System</span>
+                        <span class='info-value'>Google Android Mobile Device [Technical: Linux 2.6.32 - 3.10]</span>
+                        <span class='info-sub'>A smartphone, tablet, or Android TV device running Google's Android operating system.</span>
+                    </div>
+                    <div class='info-item'>
+                        <span class='info-label'>Hardware MAC / Vendor</span>
+                        <span class='info-value'>2E:BE:B0:E5:89:6D</span>
+                        <span class='info-sub'>Local or Private Randomized MAC</span>
+                    </div>
+                    <div class='info-item'>
+                        <span class='info-label'>Online Detection</span>
+                        <span class='info-value'>UP</span>
+                        <span class='info-sub'>The device directly replied to a local ARP hardware query, proving it is physically on the same Wi-Fi/Ethernet network.</span>
+                    </div>
+                    <div class='info-item'>
+                        <span class='info-label'>Exposure Advice</span>
+                        <span class='info-value'>NORMAL / SECURE</span>
+                        <span class='info-sub'>Device exhibits standard local network behavior with no high-risk exposures spotted.</span>
+                    </div>
+                </div>
+                <div class='pills-row'><span class='pill'>📍 1 hop(s) away</span> <span class='pill'>⏱️ Last reboot: Sun Dec 06 01:17:05 2026</span> </div>
+                
+                <div class='table-responsive'>
+                    <table class='ports-table'>
+                        <thead>
+                            <tr>
+                                <th>Port</th>
+                                <th>Service</th>
+                                <th>Software Version</th>
+                                <th>Risk</th>
+                                <th>Plain-English Function & Advice</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>53</strong>/TCP</td><td>DNS (Domain Name System)</td><td><span class='service-sw'>dnsmasq 2.51</span></td><td><span class='badge badge-low'>LOW</span></td><td>Translates human website names (like google.com) into computer IP addresses.<br><small class='text-muted'>💡 Completely normal to see open on a home router or network gateway.</small></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+            </div>
+        </div>
+        </div>
+
+        
+
+        <footer>
+            PlainMap Standalone Nmap Interpreter • Offline Cybersecurity Inspection Report
+        </footer>
+    </div>
+
+    <script>
+        function filterCards() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.getElementsByClassName('host-card');
+            for (let card of cards) {
+                const text = card.innerText.toLowerCase();
+                if (text.includes(input)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

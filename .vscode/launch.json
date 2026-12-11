@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PlainMap: Run Interactive Scanner (PowerShell)",
+      "type": "PowerShell",
+      "request": "launch",
+      "script": "${workspaceFolder}/run_scan.ps1"
+    },
+    {
+      "name": "PlainMap: Analyze Scan (Python)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/plainmap.py",
+      "args": ["${workspaceFolder}/plainmap_scan.xml"]
+    }
+  ]
+}

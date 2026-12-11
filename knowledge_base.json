@@ -1,0 +1,956 @@
+{
+  "device_signatures": {
+    "gateway_ips": [
+      "192.168.0.1",
+      "192.168.1.1",
+      "192.168.1.254",
+      "192.168.8.1",
+      "10.0.0.1",
+      "172.16.0.1",
+      "172.16.1.1"
+    ],
+    "router_keywords": [
+      "router",
+      "gateway",
+      "tp-link",
+      "netgear",
+      "asus",
+      "cisco",
+      "huawei",
+      "zte",
+      "mikrotik",
+      "ubiquiti",
+      "d-link",
+      "tenda",
+      "openwrt",
+      "dd-wrt",
+      "pfsense",
+      "opnsense",
+      "synology router",
+      "fritz!box",
+      "eero",
+      "linksys",
+      "aruba",
+      "fortinet",
+      "juniper"
+    ],
+    "mobile_keywords": [
+      "android",
+      "iphone",
+      "ipad",
+      "ios",
+      "samsung",
+      "google",
+      "pixel",
+      "xiaomi",
+      "tecno",
+      "infinix",
+      "oppo",
+      "vivo",
+      "oneplus",
+      "motorola",
+      "realme",
+      "honor",
+      "nothing",
+      "redmi",
+      "poco"
+    ],
+    "pc_keywords": [
+      "dell",
+      "hp",
+      "lenovo",
+      "asus",
+      "acer",
+      "apple",
+      "macbook",
+      "imac",
+      "intel",
+      "microsoft",
+      "surface",
+      "msi",
+      "gigabyte",
+      "thinkpad"
+    ],
+    "iot_keywords": [
+      "camera",
+      "ipcam",
+      "dvr",
+      "nvr",
+      "printer",
+      "laserjet",
+      "smart tv",
+      "television",
+      "bravia",
+      "roku",
+      "chromecast",
+      "fire tv",
+      "alexa",
+      "echo",
+      "nest",
+      "tasmota",
+      "espressif",
+      "esp32",
+      "esp8266",
+      "sonos",
+      "philips hue",
+      "tuya"
+    ]
+  },
+  "os_translations": [
+    {
+      "match": "Android 17",
+      "friendly_name": "Android 17 Smartphone / Tablet (2026)",
+      "explanation": "Google's 2026 Android release, featuring the newest Android runtime and Linux 6.18 / 6.12 GKI kernel architecture."
+    },
+    {
+      "match": "android17-6.18",
+      "friendly_name": "Android 17 (Linux 6.18 GKI Kernel)",
+      "explanation": "Android 17 flagship device running Google's 6.18 Generic Kernel Image."
+    },
+    {
+      "match": "Android 16",
+      "friendly_name": "Android 16 Smartphone / Tablet",
+      "explanation": "Google's modern Android mobile operating system running on Linux 6.12 GKI kernel."
+    },
+    {
+      "match": "android16-6.12",
+      "friendly_name": "Android 16 (Linux 6.12 GKI Kernel)",
+      "explanation": "Modern Android 16 device running Google's 6.12 kernel."
+    },
+    {
+      "match": "Android 15",
+      "friendly_name": "Android 15 Smartphone / Tablet",
+      "explanation": "Modern Android operating system released in late 2024, commonly powered by Linux 6.6 GKI kernel."
+    },
+    {
+      "match": "android15-6.6",
+      "friendly_name": "Android 15 (Linux 6.6 GKI Kernel)",
+      "explanation": "Android 15 device powered by Linux 6.6 kernel."
+    },
+    {
+      "match": "Android 14",
+      "friendly_name": "Android 14 Smartphone / Tablet",
+      "explanation": "Modern Android operating system released in 2023–2024, found on updated mobile devices."
+    },
+    {
+      "match": "Android 13",
+      "friendly_name": "Android 13 Smartphone / Tablet",
+      "explanation": "Current Android mobile operating system released in 2022–2023."
+    },
+    {
+      "match": "Android 12",
+      "friendly_name": "Android 12 Smartphone / Tablet",
+      "explanation": "Google Android 12 operating system. Under the hood, Android runs on a Linux kernel, which is why raw network scans also detect Linux versions."
+    },
+    {
+      "match": "Android 11",
+      "friendly_name": "Android 11 Mobile Device",
+      "explanation": "Google Android 11 operating system for mobile phones and tablets."
+    },
+    {
+      "match": "Android 10",
+      "friendly_name": "Android 10 Mobile Device",
+      "explanation": "Google Android 10 mobile operating system."
+    },
+    {
+      "match": "Android 9",
+      "friendly_name": "Android 9 Pie Mobile Device",
+      "explanation": "Legacy Android 9 Pie operating system for mobile phones and tablets."
+    },
+    {
+      "match": "Android",
+      "friendly_name": "Google Android Mobile Device",
+      "explanation": "A smartphone, tablet, or Android TV device running Google's Android operating system."
+    },
+    {
+      "match": "iOS 18",
+      "friendly_name": "Apple iPhone / iPad (iOS 18 / iPadOS 18)",
+      "explanation": "Modern Apple mobile device running iOS 18 with Apple Intelligence."
+    },
+    {
+      "match": "iOS 17",
+      "friendly_name": "Apple iPhone or iPad (iOS 17)",
+      "explanation": "An Apple mobile device running iOS 17."
+    },
+    {
+      "match": "iOS 16",
+      "friendly_name": "Apple iPhone or iPad (iOS 16)",
+      "explanation": "An Apple mobile device running iOS 16."
+    },
+    {
+      "match": "iOS",
+      "friendly_name": "Apple iPhone / iPad (iOS)",
+      "explanation": "An Apple mobile device running iOS or iPadOS on Apple's Darwin kernel."
+    },
+    {
+      "match": "iPadOS",
+      "friendly_name": "Apple iPad (iPadOS)",
+      "explanation": "An Apple tablet running iPadOS."
+    },
+    {
+      "match": "macOS 15",
+      "friendly_name": "Apple Mac Computer (macOS 15 Sequoia)",
+      "explanation": "A modern Apple MacBook, iMac, or Mac mini running macOS 15 Sequoia."
+    },
+    {
+      "match": "macOS 14",
+      "friendly_name": "Apple Mac Computer (macOS 14 Sonoma)",
+      "explanation": "An Apple Mac computer running macOS 14 Sonoma."
+    },
+    {
+      "match": "macOS 13",
+      "friendly_name": "Apple Mac Computer (macOS 13 Ventura)",
+      "explanation": "An Apple Mac computer running macOS 13 Ventura."
+    },
+    {
+      "match": "macOS",
+      "friendly_name": "Apple Mac Computer (macOS)",
+      "explanation": "An Apple MacBook, iMac, or Mac mini computer."
+    },
+    {
+      "match": "Darwin",
+      "friendly_name": "Apple Device (macOS / iOS / iPadOS)",
+      "explanation": "An Apple computer (MacBook/iMac), iPhone, or iPad running Apple's Darwin core."
+    },
+    {
+      "match": "Windows Server 2025",
+      "friendly_name": "Windows Server 2025 (Next-Gen Server)",
+      "explanation": "Microsoft's latest enterprise server OS, hosting mission-critical corporate workloads and hybrid cloud."
+    },
+    {
+      "match": "Windows Server 2022",
+      "friendly_name": "Windows Server 2022 (Enterprise Server)",
+      "explanation": "A dedicated Microsoft server computer hosting enterprise services, Active Directory, or business software."
+    },
+    {
+      "match": "Windows Server 2019",
+      "friendly_name": "Windows Server 2019 (Enterprise Server)",
+      "explanation": "A dedicated Microsoft server computer hosting enterprise files, databases, or directory services."
+    },
+    {
+      "match": "Windows Server 2016",
+      "friendly_name": "Windows Server 2016 (Enterprise Server)",
+      "explanation": "An enterprise server running Windows Server 2016."
+    },
+    {
+      "match": "Windows Server",
+      "friendly_name": "Microsoft Windows Server",
+      "explanation": "A corporate server running Microsoft Windows Server."
+    },
+    {
+      "match": "Windows 11",
+      "friendly_name": "Microsoft Windows 11 PC",
+      "explanation": "A modern Microsoft desktop or laptop computer running Windows 11."
+    },
+    {
+      "match": "Windows 10",
+      "friendly_name": "Microsoft Windows 10 or 11 PC",
+      "explanation": "A standard Microsoft desktop or laptop computer (Nmap often groups Windows 10 and 11 together due to shared network signatures)."
+    },
+    {
+      "match": "Windows 8.1",
+      "friendly_name": "Legacy Windows 8.1 PC",
+      "explanation": "An obsolete Microsoft operating system that reached end of support in 2023."
+    },
+    {
+      "match": "Windows 8",
+      "friendly_name": "Legacy Windows 8 PC",
+      "explanation": "An obsolete Microsoft operating system that is no longer supported."
+    },
+    {
+      "match": "Windows 7",
+      "friendly_name": "Outdated Windows 7 PC",
+      "explanation": "An unsupported Microsoft operating system that no longer receives security updates and is high-risk on active networks."
+    },
+    {
+      "match": "Windows Vista",
+      "friendly_name": "Obsolete Windows Vista PC",
+      "explanation": "Outdated legacy Windows operating system with no security support."
+    },
+    {
+      "match": "Windows XP",
+      "friendly_name": "Severely Outdated Windows XP PC",
+      "explanation": "Very ancient Windows system completely vulnerable to modern automated network exploits."
+    },
+    {
+      "match": "Kali",
+      "friendly_name": "Kali Linux (Security / Pen-Testing OS)",
+      "explanation": "A specialized Linux distribution tailored for cybersecurity assessments and digital forensics."
+    },
+    {
+      "match": "Alpine",
+      "friendly_name": "Alpine Linux (Lightweight / Container OS)",
+      "explanation": "A lightweight Linux distribution commonly deployed in Docker containers and embedded microservices."
+    },
+    {
+      "match": "Arch Linux",
+      "friendly_name": "Arch Linux Workstation / Server",
+      "explanation": "A rolling-release Linux distribution for advanced users and workstations."
+    },
+    {
+      "match": "Ubuntu",
+      "friendly_name": "Ubuntu Linux System",
+      "explanation": "A desktop, workstation, or server running the popular Ubuntu Linux distribution."
+    },
+    {
+      "match": "Debian",
+      "friendly_name": "Debian Linux System",
+      "explanation": "A reliable Linux workstation or server running Debian."
+    },
+    {
+      "match": "CentOS",
+      "friendly_name": "CentOS Enterprise Linux Server",
+      "explanation": "An enterprise Linux distribution commonly used for hosting web and database servers."
+    },
+    {
+      "match": "Red Hat",
+      "friendly_name": "Red Hat Enterprise Linux (RHEL)",
+      "explanation": "A hardened commercial enterprise Linux operating system."
+    },
+    {
+      "match": "Fedora",
+      "friendly_name": "Fedora Linux Workstation / Server",
+      "explanation": "A modern Linux distribution showcasing upstream open-source innovations."
+    },
+    {
+      "match": "MikroTik",
+      "friendly_name": "MikroTik Router / Switch (RouterOS)",
+      "explanation": "A dedicated enterprise router, switch, or wireless access point running MikroTik RouterOS."
+    },
+    {
+      "match": "RouterOS",
+      "friendly_name": "MikroTik RouterOS Appliance",
+      "explanation": "Network routing operating system by MikroTik."
+    },
+    {
+      "match": "pfSense",
+      "friendly_name": "pfSense Firewall & Security Gateway",
+      "explanation": "A dedicated FreeBSD-based firewall and network gateway appliance."
+    },
+    {
+      "match": "OPNsense",
+      "friendly_name": "OPNsense Firewall & Gateway",
+      "explanation": "An open-source FreeBSD-based firewall and routing platform."
+    },
+    {
+      "match": "OpenWrt",
+      "friendly_name": "Wi-Fi Router (OpenWrt Linux)",
+      "explanation": "A Wi-Fi router or access point running OpenWrt embedded Linux firmware."
+    },
+    {
+      "match": "Synology",
+      "friendly_name": "Synology NAS Storage Server (DSM)",
+      "explanation": "A dedicated Synology Network Attached Storage box used for backups, photos, and file storage."
+    },
+    {
+      "match": "QNAP",
+      "friendly_name": "QNAP NAS Storage Server",
+      "explanation": "A dedicated network storage appliance running QNAP QTS Linux."
+    },
+    {
+      "match": "FreeBSD",
+      "friendly_name": "FreeBSD System, pfSense Firewall, or Storage Appliance",
+      "explanation": "Used as the core system for high-reliability firewalls (pfSense/OPNsense), TrueNAS storage appliances, or gaming consoles."
+    },
+    {
+      "match": "Linux 6.18",
+      "friendly_name": "Android 17 (2026) or Cutting-Edge Linux",
+      "explanation": "Cutting-edge Linux kernel used in 2026 flagship Android 17 devices and bleeding-edge Linux distributions."
+    },
+    {
+      "match": "Linux 6.12",
+      "friendly_name": "Android 16 / 17 or Modern Linux Kernel",
+      "explanation": "Modern Long-Term Support (LTS) kernel powering Android 16 and upgraded Android 17 hardware."
+    },
+    {
+      "match": "Linux 6.6",
+      "friendly_name": "Android 15 or Modern Linux PC / Server",
+      "explanation": "Current LTS kernel powering Android 15 smartphones and contemporary Linux servers."
+    },
+    {
+      "match": "Linux 6.1",
+      "friendly_name": "Android 14 or Modern Linux Server",
+      "explanation": "LTS Linux kernel found on Android 14 devices and Debian 12 systems."
+    },
+    {
+      "match": "Linux 6.",
+      "friendly_name": "Modern Android (14/15/16/17) or Recent Linux PC",
+      "explanation": "A current-generation Linux kernel used on modern smartphones, updated computers, or newer smart devices."
+    },
+    {
+      "match": "Linux 5.15",
+      "friendly_name": "Android 13 / 14 or Modern Network Gear",
+      "explanation": "A long-term support kernel commonly found on recent Android phones, Ubuntu 22.04 LTS, and modern Wi-Fi routers."
+    },
+    {
+      "match": "Linux 5.10",
+      "friendly_name": "Android 12 / 13 or Modern Router",
+      "explanation": "A standard kernel used in modern Android smartphones and newer home routers."
+    },
+    {
+      "match": "Linux 5.4",
+      "friendly_name": "Android 11 or Smart Home Device",
+      "explanation": "Typically powers smartphones from around 2020–2021, smart TVs, or modern IoT hardware."
+    },
+    {
+      "match": "Linux 4.19",
+      "friendly_name": "Android 10 / 11 or Mid-Range Router",
+      "explanation": "Commonly found on slightly older smartphones, ISP routers, or streaming boxes."
+    },
+    {
+      "match": "Linux 4.14",
+      "friendly_name": "Older Android (9/10) or IoT Camera",
+      "explanation": "Powers older smartphones, security cameras, or smart home hubs."
+    },
+    {
+      "match": "Linux 3.",
+      "friendly_name": "Aging Embedded Device / Older Router",
+      "explanation": "An older system kernel often found on aging Wi-Fi routers, printers, or smart appliances that may lack recent security patches."
+    },
+    {
+      "match": "Linux 2.6",
+      "friendly_name": "Legacy Embedded Device / Outdated Router",
+      "explanation": "Very old software. Often found on legacy routers or printers and is likely vulnerable to known attacks."
+    }
+  ],
+  "ports": {
+    "20": {
+      "service": "FTP-Data (File Transfer Protocol Data)",
+      "summary": "Carries the actual files being transferred during an active FTP session.",
+      "risk": "HIGH",
+      "advice": "Unencrypted. Passwords and files travel in plain text. Prefer SFTP or HTTPS."
+    },
+    "21": {
+      "service": "FTP (File Transfer Protocol)",
+      "summary": "Transfers files between computers over a network.",
+      "risk": "HIGH",
+      "advice": "Unencrypted. Passwords and files can be intercepted in plain text. Disable it or switch to SFTP."
+    },
+    "22": {
+      "service": "SSH (Secure Shell)",
+      "summary": "Provides encrypted remote command-line access to manage this device.",
+      "risk": "LOW",
+      "advice": "Safe if secured with strong passwords or SSH keys. Ensure it is not exposed directly to the public internet."
+    },
+    "23": {
+      "service": "Telnet",
+      "summary": "An obsolete method for remote command-line control.",
+      "risk": "CRITICAL",
+      "advice": "Completely unencrypted and heavily targeted by automated malware (like Mirai). Disable immediately and use SSH."
+    },
+    "25": {
+      "service": "SMTP (Simple Mail Transfer Protocol)",
+      "summary": "Transfers outgoing emails between mail servers.",
+      "risk": "MEDIUM",
+      "advice": "If this is not an intentional mail server, disable it. Ensure authentication is required so spammers cannot abuse it."
+    },
+    "53": {
+      "service": "DNS (Domain Name System)",
+      "summary": "Translates human website names (like google.com) into computer IP addresses.",
+      "risk": "LOW",
+      "advice": "Completely normal to see open on a home router or network gateway."
+    },
+    "67": {
+      "service": "DHCP Server",
+      "summary": "Automatically hands out IP addresses to devices joining the Wi-Fi or LAN.",
+      "risk": "LOW",
+      "advice": "Expected on your primary home router."
+    },
+    "68": {
+      "service": "DHCP Client",
+      "summary": "Receives network IP configuration from the network's DHCP router.",
+      "risk": "LOW",
+      "advice": "Normal for devices requesting an automatic network address."
+    },
+    "69": {
+      "service": "TFTP (Trivial File Transfer Protocol)",
+      "summary": "Basic unauthenticated file transfer, often used for router firmware or PXE network booting.",
+      "risk": "HIGH",
+      "advice": "Completely unencrypted with no passwords. Close when not actively flashing firmware."
+    },
+    "80": {
+      "service": "HTTP (Standard Web Server)",
+      "summary": "Hosts an unencrypted webpage or a router's local admin login dashboard.",
+      "risk": "MEDIUM",
+      "advice": "Normal for a local router settings page, though traffic isn't encrypted. Avoid logging in over untrusted Wi-Fi."
+    },
+    "88": {
+      "service": "Kerberos",
+      "summary": "Enterprise identity authentication protocol on corporate Windows domains.",
+      "risk": "LOW",
+      "advice": "Normal on Windows Active Directory domain controllers."
+    },
+    "110": {
+      "service": "POP3 (Email Retrieval)",
+      "summary": "Downloads email from a mail server without encryption.",
+      "risk": "HIGH",
+      "advice": "Unencrypted email protocol. Switch to encrypted POP3S (port 995) or IMAPS (port 993)."
+    },
+    "111": {
+      "service": "RPCbind / Portmapper",
+      "summary": "Tells other computers which ports system file sharing (NFS) is using.",
+      "risk": "MEDIUM",
+      "advice": "Common on Linux servers/NAS boxes; ensure it is firewalled from the outside internet."
+    },
+    "123": {
+      "service": "NTP (Network Time Protocol)",
+      "summary": "Synchronizes the device clock with internet atomic clocks.",
+      "risk": "LOW",
+      "advice": "Normal network time synchronization service."
+    },
+    "135": {
+      "service": "Microsoft RPC Endpoint Mapper",
+      "summary": "Helps Windows computers communicate for file sharing and background tasks.",
+      "risk": "LOW",
+      "advice": "Standard on Windows PCs on local networks; should always be blocked by external firewalls."
+    },
+    "137": {
+      "service": "NetBIOS Name Service",
+      "summary": "Broadcasts computer names on local Windows networks.",
+      "risk": "LOW",
+      "advice": "Normal on local Windows networks."
+    },
+    "138": {
+      "service": "NetBIOS Datagram Service",
+      "summary": "Local Windows network announcements and browsing lists.",
+      "risk": "LOW",
+      "advice": "Keep blocked from the public internet."
+    },
+    "139": {
+      "service": "NetBIOS Session Service",
+      "summary": "Legacy Windows protocol used for local file and printer sharing.",
+      "risk": "MEDIUM",
+      "advice": "Common on Windows PCs on a home network, but should never be accessible from outside your router."
+    },
+    "143": {
+      "service": "IMAP (Email Sync)",
+      "summary": "Syncs email folders with a mail server without encryption.",
+      "risk": "MEDIUM",
+      "advice": "Prefer encrypted IMAPS (port 993) to protect email passwords."
+    },
+    "161": {
+      "service": "SNMP (Network Management)",
+      "summary": "Monitors router traffic, printer ink, and device hardware health.",
+      "risk": "MEDIUM",
+      "advice": "Verify it uses SNMPv3 or strong community passwords so outsiders cannot read hardware configuration."
+    },
+    "162": {
+      "service": "SNMP Trap",
+      "summary": "Receives unsolicited alerts and notifications from network hardware.",
+      "risk": "LOW",
+      "advice": "Normal for network monitoring servers."
+    },
+    "389": {
+      "service": "LDAP (Directory Services)",
+      "summary": "Looks up user accounts and corporate contact books.",
+      "risk": "MEDIUM",
+      "advice": "Ensure access is restricted to internal corporate workstations."
+    },
+    "443": {
+      "service": "HTTPS (Secure Web Server)",
+      "summary": "Hosts an encrypted website or secure device admin panel.",
+      "risk": "LOW",
+      "advice": "Standard encrypted web traffic."
+    },
+    "445": {
+      "service": "SMB (Windows File Sharing)",
+      "summary": "Allows sharing files, folders, and printers across a local network.",
+      "risk": "HIGH",
+      "advice": "Frequently targeted by ransomware. Keep the operating system updated and ensure your router blocks this port from the internet."
+    },
+    "514": {
+      "service": "Syslog",
+      "summary": "Receives system diagnostic logs from routers, firewalls, and servers.",
+      "risk": "LOW",
+      "advice": "Normal for log servers."
+    },
+    "515": {
+      "service": "LPD (Line Printer Daemon)",
+      "summary": "Accepts network print jobs.",
+      "risk": "LOW",
+      "advice": "Normal on network printers."
+    },
+    "548": {
+      "service": "AFP (Apple File Protocol)",
+      "summary": "Legacy Apple protocol for sharing files and Time Machine backups.",
+      "risk": "LOW",
+      "advice": "Normal on local Mac and NAS networks."
+    },
+    "554": {
+      "service": "RTSP (Real-Time Streaming Protocol)",
+      "summary": "Streams live video feeds, typically from IP security cameras.",
+      "risk": "MEDIUM",
+      "advice": "Verify that the camera stream requires a strong password so strangers cannot view the feed."
+    },
+    "587": {
+      "service": "SMTP Submission (Encrypted Mail)",
+      "summary": "Secure port used by email clients to send mail with encryption.",
+      "risk": "LOW",
+      "advice": "Modern standard for sending email."
+    },
+    "631": {
+      "service": "IPP / CUPS (Internet Printing Protocol)",
+      "summary": "Allows phones, PCs, and Macs to find printers and print wirelessly (AirPrint).",
+      "risk": "LOW",
+      "advice": "Normal for wireless printers on local Wi-Fi."
+    },
+    "636": {
+      "service": "LDAPS (Secure LDAP over SSL)",
+      "summary": "Encrypted user directory lookup protocol for Active Directory and corporate domains.",
+      "risk": "LOW",
+      "advice": "Secure alternative to plain LDAP."
+    },
+    "873": {
+      "service": "rsync (File Synchronization)",
+      "summary": "Mirrors files and backups across systems.",
+      "risk": "MEDIUM",
+      "advice": "Ensure rsync requires authentication or runs over SSH."
+    },
+    "993": {
+      "service": "IMAPS (Secure Encrypted Email)",
+      "summary": "Encrypted email folder synchronization.",
+      "risk": "LOW",
+      "advice": "Standard secure email protocol."
+    },
+    "995": {
+      "service": "POP3S (Secure Encrypted Email)",
+      "summary": "Encrypted email message downloading.",
+      "risk": "LOW",
+      "advice": "Standard secure email protocol."
+    },
+    "1080": {
+      "service": "SOCKS Proxy",
+      "summary": "Routes network traffic through an intermediary proxy server.",
+      "risk": "HIGH",
+      "advice": "Ensure authentication is enforced so unauthorized users cannot route illegal traffic through this host."
+    },
+    "1194": {
+      "service": "OpenVPN",
+      "summary": "Secure encrypted VPN tunnel for private remote access.",
+      "risk": "LOW",
+      "advice": "Normal on VPN routers and servers."
+    },
+    "1433": {
+      "service": "Microsoft SQL Server",
+      "summary": "Enterprise database storing business application data.",
+      "risk": "HIGH",
+      "advice": "Databases should never be exposed to the public internet; keep restricted to trusted apps."
+    },
+    "1521": {
+      "service": "Oracle Database",
+      "summary": "Enterprise database listener.",
+      "risk": "HIGH",
+      "advice": "Restrict strictly to application servers."
+    },
+    "1723": {
+      "service": "PPTP (Legacy VPN)",
+      "summary": "Outdated VPN protocol from the 1990s.",
+      "risk": "HIGH",
+      "advice": "PPTP encryption is mathematically broken. Disable and upgrade to WireGuard or OpenVPN."
+    },
+    "1883": {
+      "service": "MQTT (Smart Home / IoT Messaging)",
+      "summary": "Passes lightweight sensor messages between smart home gadgets.",
+      "risk": "MEDIUM",
+      "advice": "Unencrypted. Require a password and consider switching to encrypted port 8883."
+    },
+    "1900": {
+      "service": "UPnP / SSDP (Plug-and-Play Discovery)",
+      "summary": "Allows TVs, consoles, and routers to automatically find services.",
+      "risk": "MEDIUM",
+      "advice": "Normal on home Wi-Fi; disable UPnP on routers if concerned about malware automatically opening firewall ports."
+    },
+    "2049": {
+      "service": "NFS (Network File System)",
+      "summary": "Shares storage drives between Linux, Mac, and NAS servers.",
+      "risk": "MEDIUM",
+      "advice": "Restrict NFS exports to trusted local IP addresses."
+    },
+    "2375": {
+      "service": "Docker API (Unencrypted)",
+      "summary": "Controls Docker containers without encryption or passwords.",
+      "risk": "CRITICAL",
+      "advice": "Anyone who can reach this port has full root control of the host machine. Switch to TLS port 2376 immediately."
+    },
+    "2376": {
+      "service": "Docker API (Encrypted)",
+      "summary": "Controls Docker containers using mutual TLS certificates.",
+      "risk": "LOW",
+      "advice": "Enforce strict client certificate authentication."
+    },
+    "3000": {
+      "service": "Web App / Developer Dashboard",
+      "summary": "Self-hosted web dashboards (Grafana, Gitea) or dev web servers.",
+      "risk": "LOW",
+      "advice": "Check what webpage loads here and ensure it has login password protection."
+    },
+    "3260": {
+      "service": "iSCSI Target",
+      "summary": "Connects raw storage block devices over a network, common in SANs and NAS storage pools.",
+      "risk": "MEDIUM",
+      "advice": "Ensure strong CHAP authentication and isolate to a dedicated storage VLAN."
+    },
+    "3306": {
+      "service": "MySQL / MariaDB",
+      "summary": "Popular database storing website and app data.",
+      "risk": "HIGH",
+      "advice": "Never expose databases directly to the public internet."
+    },
+    "3389": {
+      "service": "RDP (Remote Desktop Protocol)",
+      "summary": "Lets someone view and control a Windows desktop screen remotely.",
+      "risk": "HIGH",
+      "advice": "A primary target for password brute-force attacks. Keep restricted to your local network or behind a VPN."
+    },
+    "3689": {
+      "service": "DAAP (Apple iTunes / Music Sharing)",
+      "summary": "Shares music libraries across Apple devices on local Wi-Fi.",
+      "risk": "LOW",
+      "advice": "Normal on home networks with Apple hardware."
+    },
+    "4444": {
+      "service": "Metasploit / Custom Listener",
+      "summary": "Often used as a default reverse shell port by pen-testing tools and malware.",
+      "risk": "CRITICAL",
+      "advice": "Suspicious if unexplainable. Investigate immediately for unauthorized remote access."
+    },
+    "5000": {
+      "service": "Synology DSM Web Admin / AirPlay",
+      "summary": "Synology NAS web portal, macOS AirPlay Receiver, or custom web apps.",
+      "risk": "LOW",
+      "advice": "On Synology NAS, prefer encrypted port 5001."
+    },
+    "5001": {
+      "service": "Synology DSM (Secure HTTPS Admin)",
+      "summary": "Encrypted web login for Synology NAS storage boxes.",
+      "risk": "LOW",
+      "advice": "Keep Synology software updated and enable two-factor authentication."
+    },
+    "5060": {
+      "service": "SIP (VoIP Internet Phone)",
+      "summary": "Sets up telephone and video calls over the internet for IP phones and PBX systems.",
+      "risk": "MEDIUM",
+      "advice": "High target for toll-fraud scanning. Ensure strong SIP credentials."
+    },
+    "5353": {
+      "service": "mDNS (Multicast DNS / Bonjour)",
+      "summary": "Helps devices automatically discover printers, Chromecasts, and Apple devices on the same Wi-Fi.",
+      "risk": "LOW",
+      "advice": "Normal local network chatter; safe on private home networks."
+    },
+    "5357": {
+      "service": "WSDAPI (Windows Device Discovery)",
+      "summary": "Helps Windows detect nearby printers and network computers.",
+      "risk": "LOW",
+      "advice": "Normal local Windows network discovery."
+    },
+    "5432": {
+      "service": "PostgreSQL Database",
+      "summary": "Structured application database.",
+      "risk": "HIGH",
+      "advice": "Bind only to localhost or private app subnets; require strong passwords."
+    },
+    "5555": {
+      "service": "ADB (Android Debug Bridge over Wi-Fi)",
+      "summary": "Gives full developer-level remote command-line control over an Android phone, tablet, or Android TV without a USB cable.",
+      "risk": "CRITICAL",
+      "advice": "Unless you are actively developing Android apps, turn off 'Wireless Debugging' in Settings > Developer Options immediately so others on Wi-Fi cannot control your device."
+    },
+    "5672": {
+      "service": "RabbitMQ / AMQP",
+      "summary": "Message broker used by software systems to pass asynchronous tasks.",
+      "risk": "MEDIUM",
+      "advice": "Ensure default credentials (guest/guest) are disabled."
+    },
+    "5900": {
+      "service": "VNC (Remote Desktop Screen)",
+      "summary": "Graphical screen sharing over the network.",
+      "risk": "HIGH",
+      "advice": "VNC often uses weak passwords. Use strong authentication or tunnel it through SSH."
+    },
+    "5985": {
+      "service": "WinRM HTTP (Windows Remote Management)",
+      "summary": "Microsoft remote management protocol used by PowerShell remoting and system administration.",
+      "risk": "MEDIUM",
+      "advice": "Restrict to internal administrative networks and prefer encrypted HTTPS (port 5986)."
+    },
+    "6379": {
+      "service": "Redis (In-Memory Database)",
+      "summary": "Fast in-memory cache and database.",
+      "risk": "CRITICAL",
+      "advice": "Redis frequently runs with no password by default. Never expose port 6379 outside localhost."
+    },
+    "6443": {
+      "service": "Kubernetes API Server",
+      "summary": "Central control plane endpoint managing Kubernetes container clusters.",
+      "risk": "HIGH",
+      "advice": "Enforce strict RBAC and client certificate authentication; never expose openly."
+    },
+    "7000": {
+      "service": "AirPlay Audio / Cassandra",
+      "summary": "Apple AirPlay audio streaming or Apache Cassandra inter-node communication.",
+      "risk": "LOW",
+      "advice": "Normal on Apple devices and media streaming targets."
+    },
+    "8000": {
+      "service": "Alternate Web Server",
+      "summary": "Secondary website, camera web portal, or development app.",
+      "risk": "LOW",
+      "advice": "Verify that login protection is enabled."
+    },
+    "8008": {
+      "service": "Google Cast HTTP",
+      "summary": "Used by Chromecast, Android TV, and Google Nest speakers to receive media cast requests.",
+      "risk": "LOW",
+      "advice": "Normal on home Wi-Fi for Google smart TVs and speakers."
+    },
+    "8009": {
+      "service": "Google Cast / AJP Connector",
+      "summary": "Encrypted cast control on smart TVs (or Apache Tomcat AJP on servers).",
+      "risk": "LOW",
+      "advice": "Normal for Chromecast and Android TVs."
+    },
+    "8080": {
+      "service": "HTTP-Alt (Alternative Web Server / Proxy)",
+      "summary": "Often runs a router's secondary admin interface, a local web app, or a proxy service.",
+      "risk": "MEDIUM",
+      "advice": "Check what webpage loads on this port and ensure it is password-protected."
+    },
+    "8081": {
+      "service": "HTTP Alternate Management",
+      "summary": "Common secondary port for IP camera streams, proxy servers, or web services.",
+      "risk": "MEDIUM",
+      "advice": "Ensure strong login authentication is configured."
+    },
+    "8123": {
+      "service": "Home Assistant Web Portal",
+      "summary": "Web dashboard for the Home Assistant smart home platform.",
+      "risk": "LOW",
+      "advice": "Normal for smart home hubs. Enable two-factor authentication."
+    },
+    "8291": {
+      "service": "MikroTik Winbox",
+      "summary": "Proprietary graphical management port for configuring MikroTik routers and switches.",
+      "risk": "HIGH",
+      "advice": "Keep RouterOS firmware up-to-date and restrict access to trusted admin subnets."
+    },
+    "8443": {
+      "service": "HTTPS-Alt (Secure Alternative Web Admin)",
+      "summary": "Encrypted web login page, often for UniFi controllers or routers.",
+      "risk": "LOW",
+      "advice": "Standard secure alternative web port."
+    },
+    "8883": {
+      "service": "Secure MQTT (IoT Messaging over TLS)",
+      "summary": "Encrypted communication channel for smart home and Internet of Things sensors.",
+      "risk": "LOW",
+      "advice": "Standard secure protocol for IoT communication."
+    },
+    "8888": {
+      "service": "Jupyter Notebook / Web Administration",
+      "summary": "Interactive data science notebook server or web administration console.",
+      "risk": "HIGH",
+      "advice": "Ensure token or password authentication is enforced to prevent unauthorized code execution."
+    },
+    "9000": {
+      "service": "Portainer / SonarQube / PHP-FPM",
+      "summary": "Web management dashboard for Docker containers or code quality servers.",
+      "risk": "MEDIUM",
+      "advice": "Enforce strong admin credentials."
+    },
+    "9090": {
+      "service": "Prometheus Metrics / Linux Cockpit",
+      "summary": "Time-series monitoring metrics collector or Linux web administration portal.",
+      "risk": "LOW",
+      "advice": "Keep restricted to internal network administrators."
+    },
+    "9100": {
+      "service": "JetDirect (Raw Network Printing)",
+      "summary": "Receives raw print documents directly from computers.",
+      "risk": "LOW",
+      "advice": "Normal for network printers on a local network. Keep blocked from the public internet."
+    },
+    "9200": {
+      "service": "Elasticsearch",
+      "summary": "Search engine and analytics database.",
+      "risk": "HIGH",
+      "advice": "Ensure authentication is enforced; never expose to the internet."
+    },
+    "27017": {
+      "service": "MongoDB",
+      "summary": "NoSQL document database.",
+      "risk": "HIGH",
+      "advice": "Enforce authentication and restrict strictly to local app servers."
+    },
+    "32400": {
+      "service": "Plex Media Server",
+      "summary": "Streams video and music to smart TVs and phones.",
+      "risk": "LOW",
+      "advice": "Normal for Plex media streaming."
+    },
+    "51820": {
+      "service": "WireGuard VPN",
+      "summary": "Modern fast encrypted VPN tunnel.",
+      "risk": "LOW",
+      "advice": "Safe modern VPN protocol."
+    },
+    "62078": {
+      "service": "Apple Wi-Fi Sync (lockdownd)",
+      "summary": "Allows an iPhone or iPad to sync wirelessly with a trusted Mac or PC.",
+      "risk": "LOW",
+      "advice": "Completely normal on Apple iOS devices connected to Wi-Fi."
+    }
+  },
+  "port_states": {
+    "open": {
+      "meaning": "Active & Listening",
+      "explanation": "An application or service is actively running on this port and accepts incoming network connections."
+    },
+    "closed": {
+      "meaning": "Accessible but Inactive",
+      "explanation": "The target device received the probe and responded, but no application is currently listening on this port."
+    },
+    "filtered": {
+      "meaning": "Firewalled / Blocked",
+      "explanation": "A firewall, router rule, or security tool blocked or silently dropped the probe before it reached an application."
+    },
+    "unfiltered": {
+      "meaning": "Accessible (State Unknown)",
+      "explanation": "The port is reachable through firewalls, but Nmap cannot determine whether an application is actively listening."
+    },
+    "open|filtered": {
+      "meaning": "Open or Firewalled",
+      "explanation": "Nmap received no response to its probe (common for UDP scans), so the port is either open or silently protected by a firewall."
+    },
+    "closed|filtered": {
+      "meaning": "Closed or Firewalled",
+      "explanation": "Nmap cannot determine whether the port is completely closed or protected by a packet filter."
+    }
+  },
+  "scan_reasons": {
+    "syn-ack": "The device sent back a TCP SYN/ACK handshake packet, confirming a service is actively listening.",
+    "conn-ack": "A full 3-way TCP connection was established successfully.",
+    "reset": "The device actively rejected the connection by sending a TCP RST (reset) packet, indicating no application was listening.",
+    "arp-response": "The device directly replied to a local ARP hardware query, proving it is physically on the same Wi-Fi/Ethernet network.",
+    "echo-reply": "The device answered an ICMP ping echo request.",
+    "timestamp-reply": "The device answered an ICMP timestamp query.",
+    "net-unreach": "An intermediate router reported that the network destination cannot be reached.",
+    "host-unreach": "An intermediate router reported that the target host IP is unreachable.",
+    "port-unreach": "The device returned an ICMP port-unreachable message, confirming no service is listening.",
+    "admin-prohibited": "A firewall or router explicitly dropped the probe and sent an administrative filtering notice.",
+    "no-response": "The target or a firewall completely ignored the probe, sending no reply back.",
+    "user-set": "Inferred from manual user scan configuration or flags.",
+    "received": "A network packet was received in response to the probe.",
+    "script-set": "Determined by an automated Nmap Scripting Engine (NSE) probe."
+  },
+  "cve_flags": {
+    "vsftpd 2.3.4": "CRITICAL (CVE-2011-2523): Contains a known backdoor allowing instant remote system takeover.",
+    "OpenSSH 7.2": "MEDIUM (CVE-2016-6515): Vulnerable to denial-of-service attacks via oversized passwords.",
+    "Apache httpd 2.4.49": "CRITICAL (CVE-2021-41773): Vulnerable to path traversal and remote code execution.",
+    "Apache httpd 2.4.50": "CRITICAL (CVE-2021-42013): Known path traversal and remote code execution flaw.",
+    "Microsoft IIS httpd 7.5": "MEDIUM: Outdated web server software that may lack modern security hardening.",
+    "Samba 3.": "CRITICAL: Legacy file-sharing software vulnerable to remote code execution exploits (such as SambaCry).",
+    "MongoDB 4.4.6": "HIGH (CVE-2021-20329): Vulnerable wire protocol implementation allowing potential denial of service.",
+    "Dropbear sshd 2018": "MEDIUM: Outdated embedded SSH server with potential weaknesses."
+  }
+}
